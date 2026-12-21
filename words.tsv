@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+# Screen reader words for CZ-PHASE synthesizer
+# url: https://example.com/cz-phase/words/
+CZ-PHASE	c z phase
+PRESET	preset
+INTERNAL	internal
+DCW	d c w
+DCA	d c a
+DCO	d c o
+RING	ring mod
+NOISE	noise mod
+CHORUS	chorus
+DELAY	delay
+REVERB	reverb
+SAVED	saved
+DEMO	demo

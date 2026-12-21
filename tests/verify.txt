@@ -1,0 +1,147 @@
+# CZ-PHASE host simulator verification suite
+wait 900
+expect slot 0
+expect page 0
+expect line 1
+
+# 1. Play 8-voice polyphonic chord on P00 (BRASS ENS 1) & capture live PD scope
+wav brass_8v.wav
+midi 90 30 68
+midi 90 37 64
+midi 90 3C 6C
+midi 90 40 70
+midi 90 43 6E
+midi 90 47 6A
+midi 90 4A 68
+midi 90 4C 72
+wait 180
+expect voices 8
+shot screen-home.png
+wait 350
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+midi 80 4A 00
+midi 80 4C 00
+wait 350
+wavstop
+expect peak_db_min -26
+
+# 2. Iconic P08 (CZ E.PIANO - Double-Sine)
+midi C0 08 00
+wait 50
+expect slot 8
+wav cz_ep.wav
+midi 90 3C 74
+wait 70
+midi 90 40 70
+wait 70
+midi 90 43 72
+wait 70
+midi 90 47 6E
+wait 350
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+wait 350
+wavstop
+expect peak_db_min -26
+
+# 3. P28 (METAL BELL - Ring Mod)
+midi C0 1C 00
+wait 50
+expect slot 28
+expect line 3
+wav ring_bell.wav
+midi 90 48 74
+wait 120
+midi 90 4F 6E
+wait 380
+midi 80 48 00
+midi 80 4F 00
+wait 350
+wavstop
+expect peak_db_min -26
+
+# 4. P50 (BREATH FLUT - Phase Noise Mod) & P63 (INIT CZ PD - all 64 factory slots)
+midi C0 32 00
+wait 50
+expect slot 50
+expect line 4
+wav breath_flute.wav
+midi 90 48 6C
+wait 380
+midi 80 48 00
+wait 250
+wavstop
+expect peak_db_min -28
+
+midi C0 3F 00
+wait 50
+expect slot 63
+expect line 0
+
+# 5. Inspect Casio DCO & DCW visual screens (live PD waveform + ADSR envelope)
+midi C0 12 00
+wait 50
+expect slot 18
+tap EDIT
+wait 60
+expect page 1
+shot screen-dco.png
+
+tap SEL
+wait 60
+expect page 3
+turn K2 -4
+wait 60
+expect dirty 1
+shot screen-dcw.png
+
+# 6. Save customized patch to User Internal slot U02 (slot 66) & verify flash persistence across reboot
+tap SAVE
+wait 50
+expect savemode 1
+turn PRESET 2
+turn K1 3
+wait 50
+shot screen-save.png
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect slot 66
+reboot
+wait 900
+expect slot 66
+expect dcw 74
+
+# 7. Press SEQ (PRESET / INTERNAL bank switch) -> jumps to Factory P02 untouched!
+tap SEQ
+wait 60
+expect slot 2
+
+# 8. Built-in 1984 Casio synth-pop demo + MIDI CC control
+midi C0 00 00
+wait 40
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 900
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+midi B0 4A 64
+wait 40
+expect dcw 79
+midi B0 5B 7F
+wait 40
+expect reverb 100

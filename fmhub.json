@@ -1,0 +1,10 @@
+{
+  "displayname": "CZ-PHASE",
+  "what": "Vintage Casio CZ-series Phase Distortion six-voice polysynth with dual PD oscillators, classic eight-waveform shaping, resonant PD waveforms, ring modulation, stereo chorus, reverb, 64 factory presets, and 64 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#54E0D0"
+}
